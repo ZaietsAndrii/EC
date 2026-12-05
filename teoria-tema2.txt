@@ -1,0 +1,46 @@
+int val[100], vec[100];
+int elem;
+
+----
+
+.data
+val: .space 400
+vec: .space 400
+elem: .word 0
+
+~
+4 bytes cada secion (32 bits)
+~
+val[0]
+.
+.
+val[99]
+vec[0]
+.
+.
+vec[99]
+elem
+~
+
+
+1. elem = val[5] + vec[10]
+
+~
+5 bits para address
+16 bits 
+~
+----
+
+la $t0, val + 20 # @val[5];
+lw $t1, 0($t0) # $t1 = val[5];
+la $t2, vec + 40
+lw $t2, 0($t2) # $t2 = vec[10];
+addu $t1, $t1, $r2 # t1 = val[5] + vec[10]
+la $t2, elem 
+sw $t1, 0($t2) # elem = $t1
+
+
+cadena[i] = cadena[j] - 32
+la $t2, cadena
+addu $t3, $t2, $t1 # cadena + j
+lb
